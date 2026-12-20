@@ -1,0 +1,197 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Jabu",
+  "scopeName": "source.jabu",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#struct-declaration"
+    },
+    {
+      "include": "#function-declaration"
+    },
+    {
+      "include": "#expressions"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.jabu",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "struct-declaration": {
+      "match": "\\b(struct)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.struct.jabu"
+        },
+        "2": {
+          "name": "entity.name.type.struct.jabu"
+        }
+      }
+    },
+    "function-declaration": {
+      "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.jabu"
+        },
+        "2": {
+          "name": "entity.name.function.jabu"
+        }
+      }
+    },
+    "expressions": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "include": "#calls"
+        },
+        {
+          "include": "#fields"
+        },
+        {
+          "include": "#operators"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.jabu",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "meta.interpolation.jabu",
+          "begin": "\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.begin.jabu"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.end.jabu"
+            }
+          },
+          "contentName": "source.jabu.embedded",
+          "patterns": [
+            {
+              "include": "#expressions"
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.integer.jabu",
+      "match": "\\b\\d+\\b"
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.jabu",
+          "match": "\\b(if|else|for|in|to|while|break|continue|return)\\b"
+        },
+        {
+          "name": "storage.type.jabu",
+          "match": "\\b(fn|struct|let|var)\\b"
+        },
+        {
+          "name": "constant.language.boolean.jabu",
+          "match": "\\b(true|false)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.primitive.jabu",
+          "match": "\\b(int|bool|str)\\b"
+        },
+        {
+          "name": "entity.name.type.jabu",
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
+    "calls": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.jabu",
+          "match": "\\b(print|input)(?=\\s*\\()"
+        },
+        {
+          "name": "entity.name.function.call.jabu",
+          "match": "\\b[a-z_][A-Za-z0-9_]*(?=\\s*\\()"
+        }
+      ]
+    },
+    "fields": {
+      "patterns": [
+        {
+          "match": "(\\.)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.jabu"
+            },
+            "2": {
+              "name": "entity.name.function.method.jabu"
+            }
+          }
+        },
+        {
+          "match": "(\\.)([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.jabu"
+            },
+            "2": {
+              "name": "variable.other.property.jabu"
+            }
+          }
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.jabu",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.jabu",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.arithmetic.jabu",
+          "match": "\\+|-|\\*|/"
+        },
+        {
+          "name": "keyword.operator.logical.jabu",
+          "match": "!"
+        }
+      ]
+    }
+  }
+}

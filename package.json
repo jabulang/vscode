@@ -1,0 +1,51 @@
+{
+  "name": "jabu",
+  "displayName": "Jabu",
+  "description": "Syntax highlighting, snippets and a theme for the Jabu programming language",
+  "version": "0.1.0",
+  "publisher": "jabulang",
+  "license": "MIT",
+  "icon": "icons/jabu-256.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jabulang/vscode"
+  },
+  "homepage": "https://github.com/jabulang/jabu",
+  "engines": { "vscode": "^1.70.0" },
+  "categories": ["Programming Languages", "Snippets", "Themes"],
+  "keywords": ["jabu", "language", "compiler"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "jabu",
+        "aliases": ["Jabu", "jabu"],
+        "extensions": [".jabu"],
+        "icon": {
+          "light": "./icons/jabu-light.svg",
+          "dark": "./icons/jabu-dark.svg"
+        },
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "jabu",
+        "scopeName": "source.jabu",
+        "path": "./syntaxes/jabu.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "jabu",
+        "path": "./snippets/jabu.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Jabu Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/jabu-dark.json"
+      }
+    ]
+  }
+}
