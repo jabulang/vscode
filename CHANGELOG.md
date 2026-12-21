@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.0] - 2026-12-21
+
+- Highlighting for `extern`, from Jabu 1.0.
+- Snippets `server`, `route` and `catch` for the standard library.
+
 ## [0.5.0] - 2026-12-21
 
 - Highlighting for `none`, `catch`, `and`, `or`, `?`, `??` and `%`, from Jabu 0.9.

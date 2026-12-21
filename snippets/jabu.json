@@ -1,48 +1,124 @@
 {
   "Import": {
     "prefix": "import",
-    "body": ["import ${1:module}"],
+    "body": [
+      "import ${1:module}"
+    ],
     "description": "Import another .jabu file"
   },
   "Main function": {
     "prefix": "main",
-    "body": ["fn main() {", "\t$0", "}"],
+    "body": [
+      "fn main() {",
+      "\t$0",
+      "}"
+    ],
     "description": "The program's starting point"
   },
   "Function": {
     "prefix": "fn",
-    "body": ["fn ${1:name}(${2:value}: ${3:int}): ${4:int} {", "\t$0", "}"],
+    "body": [
+      "fn ${1:name}(${2:value}: ${3:int}): ${4:int} {",
+      "\t$0",
+      "}"
+    ],
     "description": "A function"
   },
   "Struct": {
     "prefix": "struct",
-    "body": ["struct ${1:Name} {", "\t${2:field}: ${3:str}", "}"],
+    "body": [
+      "struct ${1:Name} {",
+      "\t${2:field}: ${3:str}",
+      "}"
+    ],
     "description": "A struct"
   },
   "If": {
     "prefix": "if",
-    "body": ["if ${1:condition} {", "\t$0", "}"]
+    "body": [
+      "if ${1:condition} {",
+      "\t$0",
+      "}"
+    ]
   },
   "If else": {
     "prefix": "ifelse",
-    "body": ["if ${1:condition} {", "\t$2", "} else {", "\t$0", "}"]
+    "body": [
+      "if ${1:condition} {",
+      "\t$2",
+      "} else {",
+      "\t$0",
+      "}"
+    ]
   },
   "For range": {
     "prefix": "for",
-    "body": ["for ${1:i} in ${2:1} to ${3:10} {", "\t$0", "}"],
+    "body": [
+      "for ${1:i} in ${2:1} to ${3:10} {",
+      "\t$0",
+      "}"
+    ],
     "description": "Repeat with a number from start to end"
   },
   "For list": {
     "prefix": "forin",
-    "body": ["for ${1:item} in ${2:items} {", "\t$0", "}"],
+    "body": [
+      "for ${1:item} in ${2:items} {",
+      "\t$0",
+      "}"
+    ],
     "description": "Repeat for each item of a list"
   },
   "While": {
     "prefix": "while",
-    "body": ["while ${1:condition} {", "\t$0", "}"]
+    "body": [
+      "while ${1:condition} {",
+      "\t$0",
+      "}"
+    ]
   },
   "Print": {
     "prefix": "print",
-    "body": ["print(\"${1}\")"]
+    "body": [
+      "print(\"${1}\")"
+    ]
+  },
+  "http server": {
+    "prefix": "server",
+    "body": [
+      "import std/http",
+      "",
+      "fn ${1:home}(req: http.Request): http.Response {",
+      "    return http.text(200, \"${2:Olá do Jabu!}\")",
+      "}",
+      "",
+      "fn main() {",
+      "    let routes = [http.get(\"/\", ${1:home})]",
+      "    http.serve(${3:8080}, routes) catch e {",
+      "        print(e)",
+      "    }",
+      "}"
+    ],
+    "description": "Um servidor web com std/http"
+  },
+  "route handler": {
+    "prefix": "route",
+    "body": [
+      "fn ${1:name}(req: http.Request): http.Response {",
+      "    $0",
+      "    return http.text(200, \"ok\")",
+      "}"
+    ],
+    "description": "Uma função de rota do std/http"
+  },
+  "catch block": {
+    "prefix": "catch",
+    "body": [
+      "let ${1:value} = ${2:call()} catch e {",
+      "    print(e)",
+      "    ${3:return}",
+      "}"
+    ],
+    "description": "Trata o erro de uma chamada"
   }
 }

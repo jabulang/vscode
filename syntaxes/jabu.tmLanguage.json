@@ -123,7 +123,7 @@
         },
         {
           "name": "storage.type.jabu",
-          "match": "\\b(pub|fn|struct|let|var)\\b"
+          "match": "\\b(pub|extern|fn|struct|let|var)\\b"
         },
         {
           "name": "constant.language.boolean.jabu",
