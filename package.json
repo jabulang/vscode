@@ -2,7 +2,7 @@
   "name": "jabu",
   "displayName": "Jabu",
   "description": "Syntax highlighting, snippets and a theme for the Jabu programming language",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "jabulang",
   "license": "MIT",
   "icon": "icons/jabu-256.png",
@@ -10,16 +10,31 @@
     "type": "git",
     "url": "https://github.com/jabulang/vscode"
   },
-  "homepage": "https://github.com/jabulang/jabu",
-  "engines": { "vscode": "^1.70.0" },
-  "categories": ["Programming Languages", "Snippets", "Themes"],
-  "keywords": ["jabu", "language", "compiler"],
+  "homepage": "https://jabu.vinipires.dev",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Themes"
+  ],
+  "keywords": [
+    "jabu",
+    "language",
+    "compiler"
+  ],
   "contributes": {
     "languages": [
       {
         "id": "jabu",
-        "aliases": ["Jabu", "jabu"],
-        "extensions": [".jabu"],
+        "aliases": [
+          "Jabu",
+          "jabu"
+        ],
+        "extensions": [
+          ".jabu"
+        ],
         "icon": {
           "light": "./icons/jabu-light.svg",
           "dark": "./icons/jabu-dark.svg"
@@ -47,5 +62,12 @@
         "path": "./themes/jabu-dark.json"
       }
     ]
+  },
+  "bugs": {
+    "url": "https://github.com/jabulang/vscode/issues"
+  },
+  "galleryBanner": {
+    "color": "#120A1C",
+    "theme": "dark"
   }
 }
