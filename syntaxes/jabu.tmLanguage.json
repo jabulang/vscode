@@ -81,6 +81,14 @@
       "end": "\"",
       "patterns": [
         {
+          "name": "constant.character.escape.jabu",
+          "match": "\\\\(u\\{[0-9A-Fa-f]{1,6}\\}|[ntr\\\\\"{}e])"
+        },
+        {
+          "name": "invalid.illegal.escape.jabu",
+          "match": "\\\\."
+        },
+        {
           "name": "meta.interpolation.jabu",
           "begin": "\\{",
           "end": "\\}",

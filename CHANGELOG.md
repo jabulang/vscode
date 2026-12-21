@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.0] - 2026-12-21
+
+- Highlighting for escapes in text (`\n`, `\"`, `\e`, `\u{1F600}`), from Jabu 0.7.
+
 ## [0.3.1] - 2026-12-21
 
 - Highlighting for `pub` and `as`, from Jabu 0.5.1.
