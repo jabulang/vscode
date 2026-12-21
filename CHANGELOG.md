@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.0] - 2026-12-21
+
+- Highlighting for `import`, from Jabu 0.5.
+- `import` snippet.
+
+## [0.2.0] - 2026-12-21
+
+- Run button and `Ctrl+Alt+N` to run the open file with `jabu run`.
+- Setting **Jabu: Path** for when `jabu` is not in the `PATH`.
+
 ## [0.1.1] - 2026-12-20
 
 - Links to the Jabu website.

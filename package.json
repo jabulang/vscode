@@ -1,18 +1,25 @@
 {
   "name": "jabu",
   "displayName": "Jabu",
-  "description": "Syntax highlighting, snippets and a theme for the Jabu programming language",
-  "version": "0.1.1",
+  "description": "Syntax highlighting, snippets, a run button and a theme for the Jabu programming language",
+  "version": "0.3.0",
   "publisher": "jabulang",
   "license": "MIT",
   "icon": "icons/jabu-256.png",
+  "galleryBanner": {
+    "color": "#120A1C",
+    "theme": "dark"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/jabulang/vscode"
   },
   "homepage": "https://jabu.vinipires.dev",
+  "bugs": {
+    "url": "https://github.com/jabulang/vscode/issues"
+  },
   "engines": {
-    "vscode": "^1.70.0"
+    "vscode": "^1.74.0"
   },
   "categories": [
     "Programming Languages",
@@ -24,6 +31,7 @@
     "language",
     "compiler"
   ],
+  "main": "./extension.js",
   "contributes": {
     "languages": [
       {
@@ -61,13 +69,54 @@
         "uiTheme": "vs-dark",
         "path": "./themes/jabu-dark.json"
       }
-    ]
-  },
-  "bugs": {
-    "url": "https://github.com/jabulang/vscode/issues"
-  },
-  "galleryBanner": {
-    "color": "#120A1C",
-    "theme": "dark"
+    ],
+    "commands": [
+      {
+        "command": "jabu.run",
+        "title": "Run File",
+        "category": "Jabu",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "jabu.run",
+          "when": "resourceLangId == jabu",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "jabu.run",
+          "when": "resourceLangId == jabu",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "jabu.run",
+          "when": "editorLangId == jabu"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "jabu.run",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "editorLangId == jabu"
+      }
+    ],
+    "configuration": {
+      "title": "Jabu",
+      "properties": {
+        "jabu.path": {
+          "type": "string",
+          "default": "jabu",
+          "markdownDescription": "The `jabu` command used to run files. Change it if Jabu is not in your `PATH`."
+        }
+      }
+    }
   }
 }

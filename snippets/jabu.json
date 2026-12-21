@@ -1,4 +1,9 @@
 {
+  "Import": {
+    "prefix": "import",
+    "body": ["import ${1:module}"],
+    "description": "Import another .jabu file"
+  },
   "Main function": {
     "prefix": "main",
     "body": ["fn main() {", "\t$0", "}"],

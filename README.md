@@ -8,9 +8,16 @@ Install Jabu itself from [jabu.vinipires.dev](https://jabu.vinipires.dev).
 
 - Syntax highlighting for `.jabu` files, including `{}` inside text
 - File icon for `.jabu` files
-- Snippets: `main`, `fn`, `struct`, `if`, `ifelse`, `for`, `forin`, `while` and `print`
+- A **Run** button (▶) at the top of the editor, also `Ctrl+Alt+N`, that runs the file with `jabu run`
+- Snippets: `import`, `main`, `fn`, `struct`, `if`, `ifelse`, `for`, `forin`, `while` and `print`
 - Auto-closing of `{}`, `()`, `[]` and `""`, and `//` comments with `Ctrl+;`
 - **Jabu Dark**, a theme with the Jabu colors
+
+## Running a file
+
+Open a `.jabu` file and click ▶ at the top right, or press `Ctrl+Alt+N`. The file is saved and runs in a terminal called **Jabu**.
+
+It needs Jabu installed (see [jabu.vinipires.dev](https://jabu.vinipires.dev)). If `jabu` is not in your `PATH`, set **Jabu: Path** in the settings.
 
 ## Using the theme
 

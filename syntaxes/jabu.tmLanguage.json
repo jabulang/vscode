@@ -111,7 +111,7 @@
       "patterns": [
         {
           "name": "keyword.control.jabu",
-          "match": "\\b(if|else|for|in|to|while|break|continue|return)\\b"
+          "match": "\\b(import|if|else|for|in|to|while|break|continue|return)\\b"
         },
         {
           "name": "storage.type.jabu",
@@ -149,6 +149,18 @@
     },
     "fields": {
       "patterns": [
+        {
+          "comment": "A type from a module: math.Point",
+          "match": "(\\.)([A-Z][A-Za-z0-9_]*)\\b(?!\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.jabu"
+            },
+            "2": {
+              "name": "entity.name.type.jabu"
+            }
+          }
+        },
         {
           "match": "(\\.)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
           "captures": {
