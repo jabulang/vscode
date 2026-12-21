@@ -111,11 +111,11 @@
       "patterns": [
         {
           "name": "keyword.control.jabu",
-          "match": "\\b(import|if|else|for|in|to|while|break|continue|return)\\b"
+          "match": "\\b(import|as|if|else|for|in|to|while|break|continue|return)\\b"
         },
         {
           "name": "storage.type.jabu",
-          "match": "\\b(fn|struct|let|var)\\b"
+          "match": "\\b(pub|fn|struct|let|var)\\b"
         },
         {
           "name": "constant.language.boolean.jabu",

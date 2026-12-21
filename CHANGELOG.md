@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.1] - 2026-12-21
+
+- Highlighting for `pub` and `as`, from Jabu 0.5.1.
+
 ## [0.3.0] - 2026-12-21
 
 - Highlighting for `import`, from Jabu 0.5.
