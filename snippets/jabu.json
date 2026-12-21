@@ -6,6 +6,20 @@
     ],
     "description": "Import another .jabu file"
   },
+  "Import std": {
+    "prefix": "importj",
+    "body": [
+      "import jabu/${1|http,json,fs,time,env,ws|}"
+    ],
+    "description": "Importa um módulo da biblioteca padrão (jabu/)"
+  },
+  "Import pick": {
+    "prefix": "importp",
+    "body": [
+      "import ${1:jabu/json}: ${2:parse}"
+    ],
+    "description": "Importa só alguns nomes de um módulo"
+  },
   "Main function": {
     "prefix": "main",
     "body": [
@@ -86,7 +100,7 @@
   "http server": {
     "prefix": "server",
     "body": [
-      "import std/http",
+      "import jabu/http",
       "",
       "fn ${1:home}(req: http.Request): http.Response {",
       "    return http.text(200, \"${2:Olá do Jabu!}\")",
@@ -99,7 +113,7 @@
       "    }",
       "}"
     ],
-    "description": "Um servidor web com std/http"
+    "description": "Um servidor web com jabu/http"
   },
   "route handler": {
     "prefix": "route",
@@ -109,7 +123,7 @@
       "    return http.text(200, \"ok\")",
       "}"
     ],
-    "description": "Uma função de rota do std/http"
+    "description": "Uma função de rota do jabu/http"
   },
   "catch block": {
     "prefix": "catch",

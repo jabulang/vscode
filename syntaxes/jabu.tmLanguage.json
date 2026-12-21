@@ -7,6 +7,9 @@
       "include": "#comments"
     },
     {
+      "include": "#import-declaration"
+    },
+    {
       "include": "#struct-declaration"
     },
     {
@@ -210,6 +213,73 @@
         {
           "name": "keyword.operator.logical.jabu",
           "match": "!"
+        }
+      ]
+    },
+    "import-declaration": {
+      "comment": "import jabu/http, import std/json: parse, import \"./notas.jabu\" as notas",
+      "begin": "\\b(import)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.import.jabu"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "match": "\\b(jabu|std)(/)([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "support.module.std.jabu"
+            },
+            "2": {
+              "name": "punctuation.separator.path.jabu"
+            },
+            "3": {
+              "name": "entity.name.namespace.jabu"
+            }
+          }
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "begin": ":",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.separator.import.jabu"
+            }
+          },
+          "end": "(?=$|//)",
+          "patterns": [
+            {
+              "match": "\\bas\\b",
+              "name": "keyword.control.import.as.jabu"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.comma.jabu"
+            },
+            {
+              "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+              "name": "entity.name.type.jabu"
+            },
+            {
+              "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+              "name": "variable.other.import.jabu"
+            }
+          ]
+        },
+        {
+          "match": "\\bas\\b",
+          "name": "keyword.control.import.as.jabu"
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?:/[A-Za-z_][A-Za-z0-9_]*)*",
+          "name": "entity.name.namespace.jabu"
         }
       ]
     }

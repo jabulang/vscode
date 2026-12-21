@@ -7,9 +7,10 @@ Install Jabu itself from [jabu.vinipires.dev](https://jabu.vinipires.dev).
 ## Features
 
 - Syntax highlighting for `.jabu` files, including `{}` inside text
+- Highlighting for imports: the standard library (`import jabu/http`, `import std/json`) and the names picked with `import jabu/json: parse, encode as enc`
 - File icon for `.jabu` files
 - A **Run** button (▶) at the top of the editor, also `Ctrl+Alt+N`, that runs the file with `jabu run`
-- Snippets: `import`, `main`, `fn`, `struct`, `if`, `ifelse`, `for`, `forin`, `while` and `print`
+- Snippets: `import`, `importj` (standard library), `importp` (pick only some names), `main`, `fn`, `struct`, `if`, `ifelse`, `for`, `forin`, `while`, `print`, `server`, `route` and `catch`
 - Auto-closing of `{}`, `()`, `[]` and `""`, and `//` comments with `Ctrl+;`
 - **Jabu Dark**, a theme with the Jabu colors
 

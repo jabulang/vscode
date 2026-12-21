@@ -128,6 +128,22 @@
       "settings": {
         "foreground": "#A79DB2"
       }
+    },
+    {
+      "scope": [
+        "support.module.std.jabu"
+      ],
+      "settings": {
+        "foreground": "#6FD08C"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.namespace.jabu"
+      ],
+      "settings": {
+        "foreground": "#F7F4FB"
+      }
     }
   ],
   "semanticHighlighting": false

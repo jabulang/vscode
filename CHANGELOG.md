@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.7.0] - 2026-12-21
+
+- Highlighting for imports: the `jabu/` and `std/` prefixes, module names, and the names picked with `import x: a, b as c` (Jabu 1.1 and 1.3).
+- Snippets `importj` (standard library) and `importp` (pick only some names). The `server` snippet now uses `jabu/http`.
+
 ## [0.6.0] - 2026-12-21
 
 - Highlighting for `extern`, from Jabu 1.0.
