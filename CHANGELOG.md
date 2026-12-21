@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.0] - 2026-12-21
+
+- Highlighting for `none`, `catch`, `and`, `or`, `?`, `??` and `%`, from Jabu 0.9.
+
 ## [0.4.0] - 2026-12-21
 
 - Highlighting for escapes in text (`\n`, `\"`, `\e`, `\u{1F600}`), from Jabu 0.7.

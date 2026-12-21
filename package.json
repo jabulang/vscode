@@ -2,7 +2,7 @@
   "name": "jabu",
   "displayName": "Jabu",
   "description": "Syntax highlighting, snippets, a run button and a theme for the Jabu programming language",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "publisher": "jabulang",
   "license": "MIT",
   "icon": "icons/jabu-256.png",
