@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.0] - 2026-12-22
+
+- Errors and warnings show in the editor while you type, underlined where the problem is. Needs Jabu 1.7 or later (an older Jabu shows them when you save).
+- Hover over a variable, parameter, function, field or struct to see its type: `nome: str`, `fn dobro(x: int): int`.
+- Names with accents (`ação`, `preço`, `Usuário`) are highlighted, like Jabu 1.7 allows.
+
 ## [0.7.0] - 2026-12-21
 
 - Highlighting for imports: the `jabu/` and `std/` prefixes, module names, and the names picked with `import x: a, b as c` (Jabu 1.1 and 1.3).

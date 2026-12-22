@@ -1,8 +1,8 @@
 {
   "name": "jabu",
   "displayName": "Jabu",
-  "description": "Syntax highlighting, snippets, a run button and a theme for the Jabu programming language",
-  "version": "0.7.0",
+  "description": "Errors as you type, types on hover, highlighting, snippets and a run button for the Jabu programming language",
+  "version": "0.8.0",
   "publisher": "jabulang",
   "license": "MIT",
   "icon": "icons/jabu-256.png",
@@ -23,6 +23,7 @@
   },
   "categories": [
     "Programming Languages",
+    "Linters",
     "Snippets",
     "Themes"
   ],
@@ -118,5 +119,8 @@
         }
       }
     }
-  }
+  },
+  "activationEvents": [
+    "onLanguage:jabu"
+  ]
 }

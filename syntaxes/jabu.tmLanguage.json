@@ -29,7 +29,7 @@
       ]
     },
     "struct-declaration": {
-      "match": "\\b(struct)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "match": "\\b(struct)\\s+([A-Za-z_À-ÖØ-öø-ÿ][A-Za-z0-9_À-ÖØ-öø-ÿ]*)",
       "captures": {
         "1": {
           "name": "storage.type.struct.jabu"
@@ -40,7 +40,7 @@
       }
     },
     "function-declaration": {
-      "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "match": "\\b(fn)\\s+([A-Za-z_À-ÖØ-öø-ÿ][A-Za-z0-9_À-ÖØ-öø-ÿ]*)",
       "captures": {
         "1": {
           "name": "storage.type.function.jabu"
@@ -142,7 +142,7 @@
         },
         {
           "name": "entity.name.type.jabu",
-          "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+          "match": "\\b[A-Z][A-Za-z0-9_À-ÖØ-öø-ÿ]*\\b"
         }
       ]
     },
@@ -154,7 +154,7 @@
         },
         {
           "name": "entity.name.function.call.jabu",
-          "match": "\\b[a-z_][A-Za-z0-9_]*(?=\\s*\\()"
+          "match": "\\b[a-z_à-öø-ÿ][A-Za-z0-9_À-ÖØ-öø-ÿ]*(?=\\s*\\()"
         }
       ]
     },
@@ -162,7 +162,7 @@
       "patterns": [
         {
           "comment": "A type from a module: math.Point",
-          "match": "(\\.)([A-Z][A-Za-z0-9_]*)\\b(?!\\s*\\()",
+          "match": "(\\.)([A-Z][A-Za-z0-9_À-ÖØ-öø-ÿ]*)\\b(?!\\s*\\()",
           "captures": {
             "1": {
               "name": "punctuation.accessor.jabu"
@@ -173,7 +173,7 @@
           }
         },
         {
-          "match": "(\\.)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+          "match": "(\\.)([A-Za-z_À-ÖØ-öø-ÿ][A-Za-z0-9_À-ÖØ-öø-ÿ]*)(?=\\s*\\()",
           "captures": {
             "1": {
               "name": "punctuation.accessor.jabu"
@@ -184,7 +184,7 @@
           }
         },
         {
-          "match": "(\\.)([A-Za-z_][A-Za-z0-9_]*)",
+          "match": "(\\.)([A-Za-z_À-ÖØ-öø-ÿ][A-Za-z0-9_À-ÖØ-öø-ÿ]*)",
           "captures": {
             "1": {
               "name": "punctuation.accessor.jabu"
@@ -230,7 +230,7 @@
           "include": "#comments"
         },
         {
-          "match": "\\b(jabu|std)(/)([A-Za-z_][A-Za-z0-9_]*)",
+          "match": "\\b(jabu|std)(/)([A-Za-z_À-ÖØ-öø-ÿ][A-Za-z0-9_À-ÖØ-öø-ÿ]*)",
           "captures": {
             "1": {
               "name": "support.module.std.jabu"
@@ -264,11 +264,11 @@
               "name": "punctuation.separator.comma.jabu"
             },
             {
-              "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+              "match": "\\b[A-Z][A-Za-z0-9_À-ÖØ-öø-ÿ]*\\b",
               "name": "entity.name.type.jabu"
             },
             {
-              "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+              "match": "\\b[A-Za-z_À-ÖØ-öø-ÿ][A-Za-z0-9_À-ÖØ-öø-ÿ]*\\b",
               "name": "variable.other.import.jabu"
             }
           ]
@@ -278,7 +278,7 @@
           "name": "keyword.control.import.as.jabu"
         },
         {
-          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?:/[A-Za-z_][A-Za-z0-9_]*)*",
+          "match": "\\b[A-Za-z_À-ÖØ-öø-ÿ][A-Za-z0-9_À-ÖØ-öø-ÿ]*(?:/[A-Za-z_À-ÖØ-öø-ÿ][A-Za-z0-9_À-ÖØ-öø-ÿ]*)*",
           "name": "entity.name.namespace.jabu"
         }
       ]

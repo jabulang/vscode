@@ -6,6 +6,8 @@ Install Jabu itself from [jabu.vinipires.dev](https://jabu.vinipires.dev).
 
 ## Features
 
+- Errors and warnings while you type, underlined in the code (Jabu 1.7 or later)
+- The type of a variable, function or field when you hover over it
 - Syntax highlighting for `.jabu` files, including `{}` inside text
 - Highlighting for imports: the standard library (`import jabu/http`, `import std/json`) and the names picked with `import jabu/json: parse, encode as enc`
 - File icon for `.jabu` files
