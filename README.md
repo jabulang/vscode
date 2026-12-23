@@ -10,7 +10,7 @@ Install Jabu itself from [jabu.vinipires.dev](https://jabu.vinipires.dev).
 - The type of a variable, function or field when you hover over it
 - Syntax highlighting for `.jabu` files, including `{}` inside text
 - Highlighting for imports: the standard library (`import jabu/http`, `import std/json`) and the names picked with `import jabu/json: parse, encode as enc`
-- File icon for `.jabu` files
+- File icon for `.jabu` files, and the `jabu_modules` folder in the Jabu purple
 - A **Run** button (▶) at the top of the editor, also `Ctrl+Alt+N`, that runs the file with `jabu run`
 - **Format Document** with `jabu fmt` (Jabu 1.13 or later), also on save if you turn on `editor.formatOnSave`
 - A **Run test** link above each `test "..." { }`, and the command **Jabu: Run Tests**

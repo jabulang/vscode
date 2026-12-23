@@ -77,6 +77,24 @@ const testLenses = {
   },
 };
 
+/* ---------- jabu_modules in the explorer ----------
+ *
+ * VS Code only lets an icon theme change the icon of a folder, and picking ours would replace the
+ * icons of every other file. So jabu_modules gets the Jabu color and a small mark next to its name,
+ * which works with any icon theme.
+ */
+
+const packagesFolder = {
+  provideFileDecoration(uri) {
+    if (path.basename(uri.fsPath) !== "jabu_modules") return undefined;
+    return {
+      badge: "●",
+      color: new vscode.ThemeColor("jabu.packagesFolder"),
+      tooltip: "Jabu packages (jabu install)",
+    };
+  },
+};
+
 /* ---------- formatting ----------
  *
  * "Format Document" (and format on save) sends the text to "jabu fmt --stdin" (Jabu 1.13 and later).
@@ -269,6 +287,7 @@ function activate(context) {
     diagnostics,
     vscode.languages.registerHoverProvider("jabu", hover),
     vscode.languages.registerCodeLensProvider("jabu", testLenses),
+    vscode.window.registerFileDecorationProvider(packagesFolder),
     vscode.languages.registerDocumentFormattingEditProvider("jabu", formatter),
     vscode.workspace.onDidOpenTextDocument((d) => schedule(d, 0)),
     vscode.workspace.onDidChangeTextDocument((e) => schedule(e.document, 400)),

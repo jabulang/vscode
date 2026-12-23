@@ -129,9 +129,23 @@
           "markdownDescription": "The `jabu` command used to run files. Change it if Jabu is not in your `PATH`."
         }
       }
-    }
+    },
+    "colors": [
+      {
+        "id": "jabu.packagesFolder",
+        "description": "The color of the jabu_modules folder in the explorer",
+        "defaults": {
+          "dark": "#C77DFF",
+          "light": "#7B2CBF",
+          "highContrast": "#E0AAFF",
+          "highContrastLight": "#5A189A"
+        }
+      }
+    ]
   },
   "activationEvents": [
-    "onLanguage:jabu"
+    "onLanguage:jabu",
+    "workspaceContains:**/jabu.json",
+    "workspaceContains:**/*.jabu"
   ]
 }
