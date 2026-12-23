@@ -2,7 +2,7 @@
   "name": "jabu",
   "displayName": "Jabu",
   "description": "Errors as you type, types on hover, formatting, test buttons, highlighting, snippets and a run button for the Jabu programming language",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "publisher": "jabulang",
   "license": "MIT",
   "icon": "icons/jabu-256.png",

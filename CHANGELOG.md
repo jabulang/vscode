@@ -1,12 +1,16 @@
 # Changelog
 
+## [0.9.1] - 2026-12-23
+
+- The `jabu_modules` folder shows in the Jabu purple, with a mark next to its name, in any icon theme.
+- Turns on when the project has a `jabu.json` or `.jabu` files, not only when a `.jabu` file is opened.
+
 ## [0.9.0] - 2026-12-23
 
 - **Format Document** (and format on save) formats the code with `jabu fmt`. Needs Jabu 1.13 or later.
 - A **Run test** link above each `test "..." { }`, and **Run all tests of this file** above the first one. The command **Jabu: Run Tests** runs `jabu test`.
 - Highlighting for what came in Jabu 1.12 and 1.13: `const`, `match` and `=>`, `is`, `any`, types with `|`, `test`, `check` and `check_equal`.
 - Snippets `test`, `match` and `const`.
-- The `jabu_modules` folder shows in the Jabu purple, with a mark next to its name, in any icon theme.
 
 ## [0.8.0] - 2026-12-22
 
