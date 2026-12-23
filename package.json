@@ -1,8 +1,8 @@
 {
   "name": "jabu",
   "displayName": "Jabu",
-  "description": "Errors as you type, types on hover, highlighting, snippets and a run button for the Jabu programming language",
-  "version": "0.8.0",
+  "description": "Errors as you type, types on hover, formatting, test buttons, highlighting, snippets and a run button for the Jabu programming language",
+  "version": "0.9.0",
   "publisher": "jabulang",
   "license": "MIT",
   "icon": "icons/jabu-256.png",
@@ -24,6 +24,7 @@
   "categories": [
     "Programming Languages",
     "Linters",
+    "Formatters",
     "Snippets",
     "Themes"
   ],
@@ -77,6 +78,12 @@
         "title": "Run File",
         "category": "Jabu",
         "icon": "$(play)"
+      },
+      {
+        "command": "jabu.test",
+        "title": "Run Tests",
+        "category": "Jabu",
+        "icon": "$(beaker)"
       }
     ],
     "menus": {
@@ -97,6 +104,10 @@
       "commandPalette": [
         {
           "command": "jabu.run",
+          "when": "editorLangId == jabu"
+        },
+        {
+          "command": "jabu.test",
           "when": "editorLangId == jabu"
         }
       ]

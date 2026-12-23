@@ -35,6 +35,69 @@ async function runFile(uri) {
   terminal.sendText(`${jabuCommand()} run "${document.fileName}"`);
 }
 
+/* ---------- tests ----------
+ *
+ * Above each test "..." { } there is a "Run test" link, and above the first one "Run all tests
+ * of this file". Both run "jabu test file" in the Jabu terminal (Jabu 1.13 and later).
+ */
+
+function terminalRun(command) {
+  const terminal =
+    vscode.window.terminals.find((t) => t.name === "Jabu" && t.exitStatus === undefined) ??
+    vscode.window.createTerminal("Jabu");
+  terminal.show(true);
+  terminal.sendText(command);
+}
+
+async function runTests(uri) {
+  const document = uri
+    ? await vscode.workspace.openTextDocument(uri)
+    : vscode.window.activeTextEditor?.document;
+  if (!document || document.languageId !== "jabu" || document.isUntitled) {
+    terminalRun(`${jabuCommand()} test`);
+    return;
+  }
+  if (document.isDirty) await document.save();
+  terminalRun(`${jabuCommand()} test "${document.fileName}"`);
+}
+
+const testLenses = {
+  provideCodeLenses(document) {
+    const lenses = [];
+    for (let line = 0; line < document.lineCount; line++) {
+      const text = document.lineAt(line).text;
+      if (!/^\s*test\s+"/.test(text)) continue;
+      const range = new vscode.Range(line, 0, line, 0);
+      if (lenses.length === 0 && /_test\.jabu$/.test(document.fileName)) {
+        lenses.push(new vscode.CodeLens(range, { title: "▶ Run all tests of this file", command: "jabu.test", arguments: [document.uri] }));
+      }
+      lenses.push(new vscode.CodeLens(range, { title: "▶ Run test", command: "jabu.test", arguments: [document.uri] }));
+    }
+    return lenses;
+  },
+};
+
+/* ---------- formatting ----------
+ *
+ * "Format Document" (and format on save) sends the text to "jabu fmt --stdin" (Jabu 1.13 and later).
+ */
+
+const formatter = {
+  async provideDocumentFormattingEdits(document) {
+    const result = await runJabu(["fmt", "--stdin"], document.getText());
+    if (result.error || result.code !== 0) {
+      if (result.stderr && /unknown command|no file or folder|usage/.test(result.stderr)) {
+        vscode.window.showWarningMessage("Formatting needs Jabu 1.13 or later. Update with: jabu update");
+      }
+      return [];
+    }
+    const text = document.getText();
+    if (result.stdout === text || result.stdout === "") return [];
+    const all = new vscode.Range(document.positionAt(0), document.positionAt(text.length));
+    return [vscode.TextEdit.replace(all, result.stdout)];
+  },
+};
+
 /* ---------- errors and types while you type ----------
  *
  * "jabu info file.jabu --stdin" gets the text of the editor (saved or not), prints the errors
@@ -202,8 +265,11 @@ const hover = {
 function activate(context) {
   context.subscriptions.push(
     vscode.commands.registerCommand("jabu.run", runFile),
+    vscode.commands.registerCommand("jabu.test", runTests),
     diagnostics,
     vscode.languages.registerHoverProvider("jabu", hover),
+    vscode.languages.registerCodeLensProvider("jabu", testLenses),
+    vscode.languages.registerDocumentFormattingEditProvider("jabu", formatter),
     vscode.workspace.onDidOpenTextDocument((d) => schedule(d, 0)),
     vscode.workspace.onDidChangeTextDocument((e) => schedule(e.document, 400)),
     vscode.workspace.onDidSaveTextDocument((d) => schedule(d, 0)),

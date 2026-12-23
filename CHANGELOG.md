@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0] - 2026-12-23
+
+- **Format Document** (and format on save) formats the code with `jabu fmt`. Needs Jabu 1.13 or later.
+- A **Run test** link above each `test "..." { }`, and **Run all tests of this file** above the first one. The command **Jabu: Run Tests** runs `jabu test`.
+- Highlighting for what came in Jabu 1.12 and 1.13: `const`, `match` and `=>`, `is`, `any`, types with `|`, `test`, `check` and `check_equal`.
+- Snippets `test`, `match` and `const`.
+
 ## [0.8.0] - 2026-12-22
 
 - Errors and warnings show in the editor while you type, underlined where the problem is. Needs Jabu 1.7 or later (an older Jabu shows them when you save).

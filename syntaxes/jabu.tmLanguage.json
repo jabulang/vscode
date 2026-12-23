@@ -10,6 +10,12 @@
       "include": "#import-declaration"
     },
     {
+      "include": "#test-declaration"
+    },
+    {
+      "include": "#const-declaration"
+    },
+    {
       "include": "#struct-declaration"
     },
     {
@@ -122,11 +128,11 @@
       "patterns": [
         {
           "name": "keyword.control.jabu",
-          "match": "\\b(import|as|if|else|for|in|to|while|break|continue|return|catch|and|or)\\b"
+          "match": "\\b(import|as|if|else|for|in|to|while|break|continue|return|catch|and|or|match|is)\\b"
         },
         {
           "name": "storage.type.jabu",
-          "match": "\\b(pub|extern|fn|struct|let|var)\\b"
+          "match": "\\b(pub|extern|fn|struct|let|var|const)\\b"
         },
         {
           "name": "constant.language.boolean.jabu",
@@ -138,7 +144,7 @@
       "patterns": [
         {
           "name": "support.type.primitive.jabu",
-          "match": "\\b(int|bool|str)\\b"
+          "match": "\\b(int|bool|str|any)\\b"
         },
         {
           "name": "entity.name.type.jabu",
@@ -150,7 +156,7 @@
       "patterns": [
         {
           "name": "support.function.builtin.jabu",
-          "match": "\\b(print|input)(?=\\s*\\()"
+          "match": "\\b(print|input|check|check_equal)(?=\\s*\\()"
         },
         {
           "name": "entity.name.function.call.jabu",
@@ -199,6 +205,10 @@
     "operators": {
       "patterns": [
         {
+          "name": "keyword.operator.arrow.jabu",
+          "match": "=>"
+        },
+        {
           "name": "keyword.operator.comparison.jabu",
           "match": "==|!=|<=|>=|<|>"
         },
@@ -207,12 +217,16 @@
           "match": "="
         },
         {
-          "name": "keyword.operator.arithmetic.jabu",
-          "match": "\\?\\?|\\?|\\+|-|\\*|/|%"
+          "name": "keyword.operator.logical.jabu",
+          "match": "&&|\\|\\||!"
         },
         {
-          "name": "keyword.operator.logical.jabu",
-          "match": "!"
+          "name": "keyword.operator.type.jabu",
+          "match": "\\|"
+        },
+        {
+          "name": "keyword.operator.arithmetic.jabu",
+          "match": "\\?\\?|\\?|\\+|-|\\*|/|%"
         }
       ]
     },
@@ -282,6 +296,26 @@
           "name": "entity.name.namespace.jabu"
         }
       ]
+    },
+    "test-declaration": {
+      "comment": "test \"soma\" { ... }",
+      "match": "^\\s*(test)(?=\\s+\")",
+      "captures": {
+        "1": {
+          "name": "keyword.other.test.jabu"
+        }
+      }
+    },
+    "const-declaration": {
+      "match": "\\b(const)\\s+([A-Za-z_À-ÖØ-öø-ÿ][A-Za-z0-9_À-ÖØ-öø-ÿ]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.jabu"
+        },
+        "2": {
+          "name": "variable.other.constant.jabu"
+        }
+      }
     }
   }
 }

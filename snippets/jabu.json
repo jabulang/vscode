@@ -134,5 +134,31 @@
       "}"
     ],
     "description": "Trata o erro de uma chamada"
+  },
+  "Test": {
+    "prefix": "test",
+    "body": [
+      "test \"${1:what it does}\" {",
+      "\tcheck_equal(${2:got}, ${3:expected})$0",
+      "}"
+    ],
+    "description": "A test, run with jabu test (in a file that ends in _test.jabu)"
+  },
+  "Match": {
+    "prefix": "match",
+    "body": [
+      "match ${1:value} {",
+      "\t${2:1} => ${3:print(\"one\")}",
+      "\telse => ${4:print(\"other\")}",
+      "}"
+    ],
+    "description": "One path for each value"
+  },
+  "Const": {
+    "prefix": "const",
+    "body": [
+      "const ${1:NAME} = ${2:value}"
+    ],
+    "description": "A value for the whole file"
   }
 }
